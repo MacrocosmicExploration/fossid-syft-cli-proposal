@@ -1,0 +1,11 @@
+Would you approve a pilot of a FossID and Syft command-line tool (CLI) for one release in the development environment? I’d lead it with IT and one engineering team.
+
+I recommend starting with the CLI because teams scan infrequently and may use different repositories. We can reuse Syft and the FossID Workbench Agent without setting up GitHub workflows, runners or additional CI credentials. The golden image stays on the reference PC, and we avoid routing scan data through GitHub logs or artifacts.
+
+• Engineers run one command from their IDE terminal, choose an authorized project and enter the release version. They preview the files and destination before submitting.
+• The CLI applies our naming conventions and scan rules, checks for duplicates and uses our approved Syft configuration to generate the SBOM. It submits the source package and SBOM as separate FossID scans and returns links for component review.
+• InfoSec publishes signed configuration updates that the CLI checks and applies before scanning. IT pushes required patches to managed PCs and provides verified offline updates for isolated PCs. The CLI blocks submissions below the minimum approved version.
+
+This should help occasional users avoid incorrect settings, inconsistent names and repeat uploads. As more teams join, we can add their approved projects to the same tool and later call it from GitHub Actions.
+
+I’d test whether we can save 20 minutes of hands-on work per release while matching manual scan results. I’ll report the actual savings and support effort before requesting production approval.
