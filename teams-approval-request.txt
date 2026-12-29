@@ -1,11 +1,11 @@
-Would you approve a pilot of a FossID and Syft command-line tool (CLI) for one release in the development environment? I’d lead it with IT and one engineering team.
+I’ve been looking into your request to integrate FossID and Syft into GitHub CI/CD. GitHub Actions could trigger scans on a merge or release, but I’m leaning toward building a command-line utility (CLI) first. That would give us one scanning process that engineers can run locally and GitHub Actions can call later.
 
-I recommend starting with the CLI because teams scan infrequently and may use different repositories. We can reuse Syft and the FossID Workbench Agent without setting up GitHub workflows, runners or additional CI credentials. The golden image stays on the reference PC, and we avoid routing scan data through GitHub logs or artifacts.
+The main reason is timing. The source code may be ready to scan at merge, while the golden image may only be ready later on a separate PC. I’ve asked the software teams where they store both and which repositories they use.
 
-• Engineers run one command from their IDE terminal, choose an authorized project and enter the release version. They preview the files and destination before submitting.
-• The CLI applies our naming conventions and scan rules, checks for duplicates and uses our approved Syft configuration to generate the SBOM. It submits the source package and SBOM as separate FossID scans and returns links for component review.
-• InfoSec publishes signed configuration updates that the CLI checks and applies before scanning. IT pushes required patches to managed PCs and provides verified offline updates for isolated PCs. The CLI blocks submissions below the minimum approved version.
+With occasional scans, a CLI would be simpler to pilot. We could reuse Syft and the FossID Workbench Agent without setting up GitHub runners or additional CI credentials. The golden image would stay on the reference PC, and scan data would stay out of GitHub logs and artifacts.
 
-This should help occasional users avoid incorrect settings, inconsistent names and repeat uploads. As more teams join, we can add their approved projects to the same tool and later call it from GitHub Actions.
+Engineers would run one command, select an authorized project and confirm the release version. The tool would apply our naming and scan rules, generate the SBOM using our approved Syft settings, and submit the source and SBOM as separate FossID scans when each is ready. It would check for duplicates and return links for component review.
 
-I’d test whether we can save 20 minutes of hands-on work per release while matching manual scan results. I’ll report the actual savings and support effort before requesting production approval.
+As teams join, InfoSec could add their projects to the same tool. The CLI would check for signed configuration updates before each scan and block outdated versions. IT could push required patches to managed PCs and provide offline updates for isolated systems.
+
+Would you be comfortable with me piloting this approach with IT and one engineering team in DEV? I’d compare results against our manual process, test whether we can save 20 minutes per release and report back before proposing a wider rollout.
